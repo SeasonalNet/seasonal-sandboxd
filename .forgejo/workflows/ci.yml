@@ -21,6 +21,7 @@ jobs:
 
       - name: Verify Node.js and pnpm
         run: |
+          umask 0022
           node --version
           pnpm --version
           test "$(node --version)" = "v$(cat .nvmrc)"
@@ -28,6 +29,7 @@ jobs:
 
       - name: Verify package metadata
         run: |
+          umask 0022
           node <<'NODE'
           const pkg = require("./package.json");
 
@@ -52,22 +54,24 @@ jobs:
           test ! -e package-lock.json
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: umask 0022 && pnpm install --frozen-lockfile
 
       - name: Verify dependency policy
         run: |
+          umask 0022
           pnpm ignored-builds
           pnpm peers check
           pnpm list --depth 0
 
       - name: Type-check
-        run: pnpm typecheck
+        run: umask 0022 && pnpm typecheck
 
       - name: Run tests
-        run: pnpm test
+        run: umask 0022 && pnpm test
 
       - name: Build
         run: |
+          umask 0022
           rm -rf dist
           pnpm build
 
@@ -81,6 +85,7 @@ jobs:
 
       - name: Exercise Node SQLite fallback
         run: |
+          umask 0022
           node --input-type=module <<'NODE'
           import { DatabaseSync } from "node:sqlite";
 
@@ -116,6 +121,7 @@ jobs:
 
       - name: Report optional SQLite backend
         run: |
+          umask 0022
           node --input-type=module <<'NODE'
           import { createRequire } from "node:module";
 
