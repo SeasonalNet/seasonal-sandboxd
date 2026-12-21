@@ -6,8 +6,8 @@ WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-RUN npm install --global pnpm@12.21.0 \
-    && test "$(pnpm --version)" = "12.21.0" \
+RUN npm install --global pnpm@12.30.1 \
+    && test "$(pnpm --version)" = "12.30.1" \
     && pnpm install --frozen-lockfile --no-optional
 
 COPY tsconfig.json ./
@@ -23,8 +23,8 @@ WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-RUN npm install --global pnpm@12.21.0 \
-    && test "$(pnpm --version)" = "12.21.0" \
+RUN npm install --global pnpm@12.30.1 \
+    && test "$(pnpm --version)" = "12.30.1" \
     && pnpm install --prod --frozen-lockfile --no-optional
 
 FROM node:26-bookworm-slim
